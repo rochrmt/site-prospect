@@ -75,6 +75,51 @@
   #metiers-band .mo-mq__track li { color: var(--p-clay); display: flex; align-items: center; gap: 64px; }
   #metiers-band .mo-mq__track li::after { content: ""; width: .28em; height: .28em; background: var(--p-amber); transform: rotate(45deg); flex: none; }
   @media (max-width: 639px) { .devis__panel { padding: var(--s-5); } }
+
+  /* réalisations: the horizontal gallery strip */
+  #realisations .rea__head { max-width: 60ch; }
+  .gal { margin-top: var(--s-7); }
+  .gal__track { display: flex; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--s-2); cursor: grab; }
+  .gal__track::-webkit-scrollbar { display: none; }
+  .gal__track.is-drag { cursor: grabbing; scroll-snap-type: none; }
+  .gal__item { position: relative; flex: none; width: min(62vw, 520px); aspect-ratio: 4 / 3; margin: 0; border-radius: var(--r-lg); overflow: hidden; scroll-snap-align: start; cursor: zoom-in; background: var(--p-surface); }
+  .gal__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .3, 1); display: block; }
+  .gal__item:hover img { transform: scale(1.06); }
+  .gal__item figcaption { position: absolute; inset: auto 0 0 0; display: flex; align-items: baseline; gap: var(--s-3); padding: var(--s-4); color: #fff; background: linear-gradient(transparent, rgba(20, 14, 8, .72)); font-size: var(--t-small, 15px); transform: translateY(8px); opacity: .92; transition: transform .4s ease, opacity .4s ease; }
+  .gal__item:hover figcaption { transform: none; opacity: 1; }
+  .gal__tag { font-weight: 600; color: var(--p-amber); text-transform: uppercase; letter-spacing: .06em; font-size: .78em; }
+  .gal__ui { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-4); }
+  .gal__btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .25s, color .25s, transform .15s; }
+  .gal__btn:hover { background: var(--ink); color: var(--p-bg); }
+  .gal__btn:active { transform: scale(.92); }
+  .gal__btn svg { width: 14px; height: 14px; }
+  .gal__bar { flex: 1; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; }
+  .gal__bar span { display: block; height: 100%; width: 12%; border-radius: 2px; background: linear-gradient(90deg, var(--p-clay), var(--p-amber)); transition: transform .2s ease-out, width .2s ease-out; }
+  @media (max-width: 639px) { .gal__item { width: 82vw; } }
+  /* the lightbox */
+  .lb { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(16, 12, 7, .9); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  .lb.is-open { opacity: 1; pointer-events: auto; }
+  .lb__fig { margin: 0; max-width: min(1180px, 92vw); }
+  .lb__img { display: block; max-width: 100%; max-height: 78vh; border-radius: var(--r-lg); transform: scale(.94); transition: transform .4s cubic-bezier(.2, .8, .3, 1.1); box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+  .lb.is-open .lb__img { transform: scale(1); }
+  .lb__cap { display: flex; gap: var(--s-3); align-items: baseline; color: #f2ead9; margin-top: var(--s-3); font-size: 15px; }
+  .lb__count { position: fixed; top: var(--s-5); left: var(--s-5); color: #f2ead9; font-size: 14px; letter-spacing: .12em; opacity: .8; }
+  .lb__close { position: fixed; top: var(--s-4); right: var(--s-4); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: #fff; font-size: 20px; cursor: pointer; transition: background .25s, transform .25s; }
+  .lb__close:hover { background: rgba(255, 255, 255, .14); transform: rotate(90deg); }
+  .lb__nav { position: fixed; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(20, 14, 8, .4); color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .25s; }
+  .lb__nav:hover { background: rgba(255, 255, 255, .18); }
+  .lb__nav svg { width: 16px; height: 16px; }
+  .lb__prev { left: var(--s-4); } .lb__next { right: var(--s-4); }
+  /* processus steps */
+  #processus .wrap { display: flex; flex-direction: column; }
+  .steps { list-style: none; margin: auto 0; padding: var(--s-6) 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5); }
+  .steps__item { position: relative; padding-top: var(--s-5); border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+  .steps__num { position: absolute; top: calc(-1 * var(--s-2)); right: 0; font-family: var(--font-display); font-size: clamp(44px, 4.6vw, 76px); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--p-amber); opacity: .85; pointer-events: none; }
+  .steps__item h3 { margin: 0 0 var(--s-2); font-size: var(--t-lead); }
+  .steps__item p { margin: 0; color: var(--muted); font-size: var(--t-small, 15px); }
+  @media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 639px) { .steps { grid-template-columns: 1fr; gap: var(--s-6); } }
+
   /* reveal system: everything enters in view — word masks, rises, curtain wipes, stamps */
   .rvw { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
   .rvw__i { display: inline-block; transform: translateY(118%) rotate(5deg); transform-origin: 0 100%; transition: transform .85s cubic-bezier(.19, .9, .24, 1) var(--wd, 0s); will-change: transform; }
@@ -107,6 +152,7 @@
     <nav class="nav__links" aria-label="Navigation principale">
       <div class="nav__item"><a class="nav__link" href="#metiers">Métiers</a></div>
       <div class="nav__item"><a class="nav__link" href="#travaux">Travaux</a></div>
+      <div class="nav__item"><a class="nav__link" href="#realisations">Réalisations</a></div>
       <div class="nav__item"><a class="nav__link" href="#entreprise">Entreprise</a></div>
     </nav>
     <div class="nav__actions">
@@ -194,6 +240,33 @@
     </div>
   </section>
 
+
+  <section class="section" id="realisations" aria-labelledby="rea-h">
+    <div class="wrap">
+      <div class="section-head rea__head">
+        <h2 id="rea-h" data-reveal="words">Nos chantiers récents</h2>
+        <p data-reveal="rise" style="--rd:.35s">Un aperçu des ouvrages menés par nos équipes, du terrassement à la remise des clés. Cliquez sur une photo pour l'agrandir.</p>
+      </div>
+      <div class="gal" data-reveal="rise" style="--rd:.5s">
+        <div class="gal__track" data-gal-track tabindex="0" role="region" aria-label="Galerie des chantiers, faites défiler">
+          <figure class="gal__item" data-full="assets/img/gal/g1-betonniere.webp"><img src="assets/img/gal/g1-betonniere.webp" alt="Des ouvriers chargent une bétonnière sur un chantier" loading="lazy" decoding="async"><figcaption><span class="gal__tag">Béton</span><span class="gal__cap">Coulage à la bétonnière</span></figcaption></figure>
+          <figure class="gal__item" data-full="assets/img/gal/g2-gros-oeuvre.webp"><img src="assets/img/gal/g2-gros-oeuvre.webp" alt="Une équipe sur un chantier en gros œuvre" loading="lazy" decoding="async"><figcaption><span class="gal__tag">Structure</span><span class="gal__cap">Gros œuvre sur dalle</span></figcaption></figure>
+          <figure class="gal__item" data-full="assets/img/gal/g3-terrassement.webp"><img src="assets/img/gal/g3-terrassement.webp" alt="Une pelle hydraulique terrasse une plateforme" loading="lazy" decoding="async"><figcaption><span class="gal__tag">Terrassement</span><span class="gal__cap">Terrassement de plateforme</span></figcaption></figure>
+          <figure class="gal__item" data-full="assets/img/gal/g4-mur.webp"><img src="assets/img/gal/g4-mur.webp" alt="Montage d’un mur en parpaings" loading="lazy" decoding="async"><figcaption><span class="gal__tag">Maçonnerie</span><span class="gal__cap">Mur en parpaings</span></figcaption></figure>
+          <figure class="gal__item" data-full="assets/img/gal/g5-dalle.webp"><img src="assets/img/gal/g5-dalle.webp" alt="Coulage d’une dalle en béton" loading="lazy" decoding="async"><figcaption><span class="gal__tag">Béton armé</span><span class="gal__cap">Dalle en béton armé</span></figcaption></figure>
+          <figure class="gal__item" data-full="assets/img/gal/g6-echafaudage.webp"><img src="assets/img/gal/g6-echafaudage.webp" alt="Une façade en construction sous échafaudage" loading="lazy" decoding="async"><figcaption><span class="gal__tag">Bâtiment</span><span class="gal__cap">Échafaudage de façade</span></figcaption></figure>
+          <figure class="gal__item" data-full="assets/img/gal/g7-compactage.webp"><img src="assets/img/gal/g7-compactage.webp" alt="Un compacteur sur une chaussée en travaux" loading="lazy" decoding="async"><figcaption><span class="gal__tag">Voirie</span><span class="gal__cap">Compactage de chaussée</span></figcaption></figure>
+          <figure class="gal__item" data-full="assets/img/gal/g8-structure.webp"><img src="assets/img/gal/g8-structure.webp" alt="Une structure en béton armé en cours d’élévation" loading="lazy" decoding="async"><figcaption><span class="gal__tag">Ouvrage</span><span class="gal__cap">Structure en béton armé</span></figcaption></figure>
+        </div>
+        <div class="gal__ui">
+          <button class="gal__btn gal__prev" type="button" aria-label="Photos précédentes"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="gal__bar" aria-hidden="true"><span data-gal-prog></span></div>
+          <button class="gal__btn gal__next" type="button" aria-label="Photos suivantes"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section ground-inverse" id="entreprise" aria-labelledby="entreprise-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
@@ -209,6 +282,22 @@
         </ul>
       </div>
       <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/photo-f35841338.webp" srcset="assets/img/photo-f35841338-500.webp 500w, assets/img/photo-f35841338-960.webp 960w, assets/img/photo-f35841338.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="955" alt="Une pompe à béton déploie sa flèche au-dessus d'un tablier ferraillé, au lever du jour" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+    </div>
+  </section>
+
+
+  <section class="section" id="processus" aria-labelledby="proc-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="proc-h" data-reveal="words">Votre chantier, étape par étape</h2>
+        <p data-reveal="rise" style="--rd:.35s">Une méthode simple et suivie, du premier appel à la remise de l'ouvrage.</p>
+      </div>
+      <ol class="steps" data-reveal-group>
+        <li class="steps__item"><span class="steps__num" aria-hidden="true">01</span><h3>Visite du site</h3><p>Nous nous déplaçons pour voir le terrain, mesurer et écouter votre projet.</p></li>
+        <li class="steps__item"><span class="steps__num" aria-hidden="true">02</span><h3>Devis détaillé</h3><p>Un chiffrage clair, poste par poste, établi après la visite.</p></li>
+        <li class="steps__item"><span class="steps__num" aria-hidden="true">03</span><h3>Réalisation</h3><p>Nos équipes mènent le chantier, avec un suivi régulier de l'avancement.</p></li>
+        <li class="steps__item"><span class="steps__num" aria-hidden="true">04</span><h3>Remise de l'ouvrage</h3><p>Réception des travaux avec vous, puis remise des clés.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -272,7 +361,7 @@
           <p class="footer__lede">Génie civil, construction et travaux publics.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Métiers</h3><ul><li><a href="#metiers">Les trois métiers</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Travaux</h3><ul><li><a href="#travaux">Nos travaux</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Travaux</h3><ul><li><a href="#travaux">Nos travaux</a></li><li><a href="#realisations">Chantiers récents</a></li><li><a href="#processus">Étapes du chantier</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Entreprise</h3><ul><li><a href="#entreprise">La société</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -380,6 +469,83 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('[data-reveal], [data-reveal-group]').forEach(el => io.observe(el));
   } catch (e) { showAll(); }
+})();
+</script>
+<script>
+/* gallery: drag to scroll, arrow buttons, progress bar — and the lightbox viewer */
+(() => {
+  const track = document.querySelector('[data-gal-track]');
+  if (!track) return;
+  const prog = document.querySelector('[data-gal-prog]');
+  const items = [...track.querySelectorAll('.gal__item')];
+  const update = () => {
+    if (!prog) return;
+    const max = track.scrollWidth - track.clientWidth;
+    const p = max > 0 ? track.scrollLeft / max : 0;
+    const barW = prog.parentElement.clientWidth;
+    const progW = Math.max(28, barW * track.clientWidth / track.scrollWidth);
+    prog.style.width = progW.toFixed(0) + 'px';
+    prog.style.transform = 'translateX(' + (p * (barW - progW)).toFixed(1) + 'px)';
+  };
+  track.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+  const step = () => track.clientWidth * 0.72;
+  document.querySelector('.gal__prev')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.querySelector('.gal__next')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  // drag with the mouse, like grabbing the strip
+  let drag = null;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    drag = { x: e.clientX, sl: track.scrollLeft, moved: false };
+    track.classList.add('is-drag');
+  });
+  track.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 6) drag.moved = true;
+    track.scrollLeft = drag.sl - dx;
+  });
+  const drop = () => { if (drag?.moved) swallow = true; drag = null; track.classList.remove('is-drag'); };
+  track.addEventListener('pointerup', drop);
+  track.addEventListener('pointercancel', drop);
+  track.addEventListener('pointerleave', drop);
+  // the lightbox
+  const lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Photo de chantier agrandie');
+  lb.innerHTML = '<span class="lb__count"></span><button class="lb__close" type="button" aria-label="Fermer">×</button>' +
+    '<button class="lb__nav lb__prev" type="button" aria-label="Photo précédente"><svg viewBox="0 0 12 12"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+    '<figure class="lb__fig"><img class="lb__img" alt=""><figcaption class="lb__cap"><span class="gal__tag"></span><span class="lb__txt"></span></figcaption></figure>' +
+    '<button class="lb__nav lb__next" type="button" aria-label="Photo suivante"><svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  document.body.append(lb);
+  const img = lb.querySelector('.lb__img'), tag = lb.querySelector('.gal__tag'), txt = lb.querySelector('.lb__txt'), count = lb.querySelector('.lb__count');
+  let cur = 0;
+  const fill = () => {
+    const it = items[cur];
+    img.src = it.dataset.full || it.querySelector('img').src;
+    img.alt = it.querySelector('img').alt;
+    tag.textContent = it.querySelector('.gal__tag')?.textContent || '';
+    txt.textContent = it.querySelector('.gal__cap')?.textContent || '';
+    count.textContent = (cur + 1) + ' / ' + items.length;
+  };
+  const open = i => { cur = i; fill(); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; };
+  const close = () => { lb.classList.remove('is-open'); document.body.style.overflow = ''; };
+  const go = d => { cur = (cur + d + items.length) % items.length; fill(); };
+  let swallow = false;
+  items.forEach((it, i) => it.addEventListener('click', () => { if (swallow) { swallow = false; return; } open(i); }));
+  lb.querySelector('.lb__close').addEventListener('click', close);
+  lb.querySelector('.lb__prev').addEventListener('click', () => go(-1));
+  lb.querySelector('.lb__next').addEventListener('click', () => go(1));
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+  });
 })();
 </script>
 <script type="module" src="assets/system.js"></script>
