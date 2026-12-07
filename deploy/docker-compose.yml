@@ -1,0 +1,22 @@
+# GSM Construction SARL — site statique servi par nginx derrière Traefik.
+# À adapter selon la config Traefik du serveur (réseau, entrypoint, certresolver).
+services:
+  gsm-site:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - web
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.gsm.rule=Host(`gsm.mbila.ca`)
+      - traefik.http.routers.gsm.entrypoints=websecure
+      - traefik.http.routers.gsm.tls=true
+      - traefik.http.routers.gsm.tls.certresolver=letsencrypt
+      - traefik.http.services.gsm.loadbalancer.server.port=80
+
+networks:
+  web:
+    external: true
