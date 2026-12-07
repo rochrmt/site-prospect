@@ -65,7 +65,7 @@ export default function (root, opts, lib) {
   const img = root.querySelector('img');
   if (!img) return {};
   root.classList.add('mo-lq');
-  if (lib.reduced() || lib.coarse() || root.dataset.momentOff != null) return {};
+  if (lib.reduced() || root.dataset.momentOff != null) return {};
   const amp = 0.2 * lib.clamp(+opts.strength || 0.7, 0.1, 1);
   const radius = lib.clamp(+opts.radius || 0.14, 0.05, 0.3);
   const decay = lib.clamp(+opts.decay || 0.985, 0.9, 0.995);
@@ -209,5 +209,24 @@ export default function (root, opts, lib) {
   root.addEventListener('pointerleave', leave);
   const vis = () => { if (!document.hidden) wake(); };
   document.addEventListener('visibilitychange', vis);
-  return { destroy() { io.disconnect(); ro.disconnect(); clearTimeout(freeTimer); root.removeEventListener('pointermove', move); root.removeEventListener('pointerleave', leave); document.removeEventListener('visibilitychange', vis); free(); } };
+  // touch screens have no hover, so raindrops fall on the picture at random and it ripples on its own;
+  // a finger brushing the image while scrolling still stirs it through the same pointer events
+  let rain = 0;
+  if (lib.coarse()) {
+    const drop = () => {
+      if (near && gl && !document.hidden) {
+        pt.x = 0.12 + Math.random() * 0.76;
+        pt.y = 0.12 + Math.random() * 0.76;
+        const a = Math.random() * Math.PI * 2, f = 0.4 + Math.random() * 0.5;
+        pt.vx = lib.clamp(pt.vx + Math.cos(a) * f, -1, 1);
+        pt.vy = lib.clamp(pt.vy + Math.sin(a) * f, -1, 1);
+        pt.has = true;
+        wake();
+      }
+      rain = setTimeout(drop, 650 + Math.random() * 1250);
+    };
+    rain = setTimeout(drop, 500);
+  }
+  return { destroy() { io.disconnect(); ro.disconnect(); clearTimeout(freeTimer); clearTimeout(rain); root.removeEventListener('pointermove', move); root.removeEventListener('pointerleave', leave); document.removeEventListener('visibilitychange', vis); free(); } };
 }
+export const phone = true;
