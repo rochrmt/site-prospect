@@ -175,6 +175,7 @@
         <div class="hero__over">
           <div>
             <h1 id="hero-h">Génie civil et travaux publics à Bangui</h1>
+            <p class="rotor" aria-label="Nous batissons des routes, des ecoles, des ponts, des batiments et des reseaux">Nous bâtissons <span class="rotor__mask" aria-hidden="true"><span class="rotor__w" id="rotorW">des routes</span></span></p>
             <p class="hero__lead">GSM Construction SARL, entreprise référencée à Bangui, réalise des ouvrages de génie civil, des bâtiments, des routes et des réseaux. Nos bureaux sont au secteur du Stade Omnisport.</p>
             <div class="btn-row"><a class="btn btn--primary" href="#devis">Demander un devis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#metiers">Voir nos métiers</a></div>
           </div>
@@ -556,5 +557,93 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+
+<style>
+  /* rotating promise line in the hero */
+  .rotor { margin: 14px 0 0; font-size: clamp(17px, 2vw, 23px); font-weight: 650; color: #fff; text-shadow: 0 2px 14px rgba(10, 12, 20, .45); }
+  .rotor__mask { display: inline-block; overflow: hidden; height: 1.32em; vertical-align: bottom; }
+  .rotor__w { display: inline-block; color: #f0b04a; will-change: transform; }
+  .rotor__w.rot-out { animation: rotOut .34s cubic-bezier(.5, 0, .8, .4) forwards; }
+  .rotor__w.rot-in { animation: rotIn .46s cubic-bezier(.16, 1.1, .3, 1.18) forwards; }
+  @keyframes rotOut { to { transform: translateY(-115%); opacity: 0; } }
+  @keyframes rotIn { from { transform: translateY(115%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  /* paper plane that sweeps a section open */
+  .prsweep { position: absolute; left: 0; top: 34%; width: 58px; height: 58px; z-index: 7; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(30, 20, 10, .32)); }
+  /* drifted elements move continuously with the scroll */
+  [data-drift] { will-change: translate; }
+</style>
+<script>
+/* changing text: the hero promise cycles through what GSM builds */
+(() => {
+  const el = document.getElementById('rotorW');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = ['des routes', 'des écoles', 'des ponts', 'des bâtiments', 'des réseaux'];
+  let i = 0, busy = false;
+  setInterval(() => {
+    if (busy) return;
+    busy = true;
+    el.classList.add('rot-out');
+    setTimeout(() => {
+      i = (i + 1) % words.length;
+      el.textContent = words[i];
+      el.classList.remove('rot-out');
+      el.classList.add('rot-in');
+      setTimeout(() => { el.classList.remove('rot-in'); busy = false; }, 480);
+    }, 340);
+  }, 2600);
+})();
+/* origami reveal: a paper plane flies across each section header and sweeps it open */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SVG = '<svg width="58" height="58" viewBox="0 0 64 64"><path d="M62 8 L6 22 L30 34 Z" fill="#fffdf7"/><path d="M62 8 L30 34 L24 56 Z" fill="#e0a34e"/><path d="M30 34 L6 22 L24 56 Z" fill="#f4e3c2"/></svg>';
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const head = en.target, w = head.clientWidth;
+    if (w < 220) return;
+    if (getComputedStyle(head).position === 'static') head.style.position = 'relative';
+    const p = document.createElement('div');
+    p.className = 'prsweep';
+    p.setAttribute('aria-hidden', 'true');
+    p.innerHTML = SVG;
+    head.appendChild(p);
+    const a = Math.min(22, w * 0.03);
+    p.animate([
+      { transform: 'translate(-100px,12px) rotate(12deg)', opacity: 0 },
+      { transform: 'translate(' + (w * .28) + 'px,-' + a + 'px) rotate(26deg)', opacity: 1, offset: .3 },
+      { transform: 'translate(' + (w * .62) + 'px,' + a + 'px) rotate(16deg)', opacity: 1, offset: .68 },
+      { transform: 'translate(' + (w + 100) + 'px,-8px) rotate(28deg)', opacity: 0 }
+    ], { duration: 1250, easing: 'cubic-bezier(.3,.55,.35,1)' }).onfinish = () => p.remove();
+  }), { threshold: .3 });
+  document.querySelectorAll('.section-head').forEach(h => io.observe(h));
+})();
+/* scroll drift: sections never sit still — headers, photos and cards glide with the scroll,
+   leaving gently as you pass them and coming back when you return */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const pick = [];
+  document.querySelectorAll('.section-head').forEach(el => pick.push([el, 26]));
+  document.querySelectorAll('.works__photo').forEach(el => pick.push([el, 40]));
+  document.querySelectorAll('.steps > *').forEach((el, i) => pick.push([el, i % 2 ? 34 : 18]));
+  document.querySelectorAll('#entreprise picture, #entreprise .wrap figure').forEach(el => pick.push([el, 34]));
+  if (!pick.length) return;
+  const items = pick.map(([el, f]) => ({ el, f }));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight, mid = vh / 2;
+    for (const it of items) {
+      const r = it.el.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      const d = (r.top + r.height / 2) - mid;
+      it.el.style.translate = '0 ' + ((-d / vh) * it.f).toFixed(1) + 'px';
+    }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+})();
+</script>
 </body>
 </html>
