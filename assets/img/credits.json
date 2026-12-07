@@ -1,0 +1,110 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f64323158-1280.webp",
+   "files": [
+    "photo-f64323158-500.webp",
+    "photo-f64323158-960.webp",
+    "photo-f64323158-1280.webp",
+    "photo-f64323158-780x975.webp"
+   ],
+   "id": "f64323158",
+   "alt": "Road construction on Kedougou - Salimata road",
+   "by": "James Courtright",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Road_construction_on_Kedougou_-_Salimata_road.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f137808481.webp",
+   "files": [
+    "photo-f137808481-500.webp",
+    "photo-f137808481-960.webp",
+    "photo-f137808481.webp"
+   ],
+   "id": "f137808481",
+   "alt": "Bridge construction on Puerto Rico Highway 10 img 03",
+   "by": "Guaraguao",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bridge_construction_on_Puerto_Rico_Highway_10_img_03.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f19381260.webp",
+   "files": [
+    "photo-f19381260-500.webp",
+    "photo-f19381260-960.webp",
+    "photo-f19381260.webp"
+   ],
+   "id": "f19381260",
+   "alt": "Tower crane p2",
+   "by": "Alf van Beem",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Tower_crane_p2.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f125282525.webp",
+   "files": [
+    "photo-f125282525-500.webp",
+    "photo-f125282525-960.webp",
+    "photo-f125282525.webp"
+   ],
+   "id": "f125282525",
+   "alt": "Road Paving Work",
+   "by": "BizLawLLC",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Road_Paving_Work.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f35841338.webp",
+   "files": [
+    "photo-f35841338-500.webp",
+    "photo-f35841338-960.webp",
+    "photo-f35841338.webp"
+   ],
+   "id": "f35841338",
+   "alt": "Beautiful day for pouring concrete (14076549404)",
+   "by": "Oregon Department of Transportation",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Beautiful_day_for_pouring_concrete_(14076549404).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f117487264-960.webp",
+   "files": [
+    "photo-f117487264-500.webp",
+    "photo-f117487264-960.webp"
+   ],
+   "id": "f117487264",
+   "alt": "Building construction in Abuja 02",
+   "by": "Anasskoko",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Building_construction_in_Abuja_02.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f2621527.webp",
+   "files": [
+    "photo-f2621527-500.webp",
+    "photo-f2621527-960.webp",
+    "photo-f2621527.webp"
+   ],
+   "id": "f2621527",
+   "alt": "Clay In A Construction Site",
+   "by": "Ingolfson at English Wikipedia ( Original text: Uploader. )",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Clay_In_A_Construction_Site.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

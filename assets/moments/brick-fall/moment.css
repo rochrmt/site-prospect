@@ -1,0 +1,73 @@
+/* brick-fall - the statement's letters are masonry bricks that drop from above, bounce once
+   with a squash and kick up a puff of dust, until the wall of words stands; as the section
+   scrolls away the wall is demolished, brick by brick. Without script, under reduced motion
+   or if the module fails, the statement is plain text. */
+.mo-bf__type { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -0.02em; margin: 0; color: var(--ink); text-wrap: balance; }
+.mo-bf__w { display: inline-block; white-space: nowrap; }
+.mo-bf.is-live .mo-bf__b {
+  display: inline-block; position: relative;
+  margin: .055em .035em;
+  will-change: transform, opacity;
+}
+/* the brick's face: terracotta masonry, bevelled and lit from the upper left, the letter
+   carved into the clay */
+.mo-bf.is-live .mo-bf__f {
+  display: inline-block; position: relative;
+  padding: .02em .16em .07em;
+  border-radius: .045em;
+  color: var(--bf-letter, #f2dfC9);
+  background:
+    radial-gradient(ellipse .5em .32em at 24% 30%, rgba(255, 235, 205, .13), transparent 70%),
+    radial-gradient(ellipse .42em .3em at 76% 68%, rgba(60, 18, 4, .16), transparent 70%),
+    linear-gradient(165deg, var(--bf-hi, #c96b3f) 0%, var(--bf-mid, #b54e28) 52%, var(--bf-lo, #8f3517) 100%);
+  box-shadow:
+    inset .02em .035em 0 rgba(255, 228, 195, .38),
+    inset -.02em -.045em 0 rgba(46, 12, 0, .42),
+    inset 0 0 0 .012em rgba(70, 20, 4, .25),
+    .055em .08em 0 rgba(33, 20, 8, .30),
+    .09em .16em .22em rgba(33, 20, 8, .22);
+  text-shadow: 0 -.05em .01em rgba(46, 12, 0, .55), 0 .035em .01em rgba(255, 226, 190, .3);
+  will-change: transform;
+}
+/* the bed of mortar the brick sits in */
+.mo-bf.is-live .mo-bf__f::after {
+  content: ""; position: absolute; left: 6%; right: 6%; bottom: -.045em; height: .045em;
+  background: linear-gradient(90deg, transparent, rgba(120, 105, 86, .5) 18%, rgba(120, 105, 86, .5) 82%, transparent);
+  border-radius: 0 0 .02em .02em;
+}
+.mo-bf.is-live:not(.is-on) .mo-bf__b { opacity: 0; }
+.mo-bf.is-on:not(.is-set) .mo-bf__b { animation: mo-bf-drop 1.15s cubic-bezier(.3, .5, .4, 1) both; animation-delay: var(--d, 0s); }
+@keyframes mo-bf-drop {
+  0%   { transform: translate3d(0, -118vh, 0) rotate(var(--r, -6deg)) scale(1); animation-timing-function: cubic-bezier(.5, .02, .82, .45); }
+  52%  { transform: translate3d(0, 0, 0) rotate(calc(var(--r, -6deg) * .1)); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  55%  { transform: translate3d(0, .02em, 0) scaleX(1.09) scaleY(.84); animation-timing-function: cubic-bezier(.25, .7, .35, 1); }
+  68%  { transform: translate3d(0, -.13em, 0) scaleX(.98) scaleY(1.03); animation-timing-function: cubic-bezier(.35, 0, .5, 1); }
+  79%  { transform: translate3d(0, 0, 0) scaleX(1.045) scaleY(.93); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  89%  { transform: translate3d(0, -.035em, 0) scale(1); animation-timing-function: ease-out; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+/* once the wall stands, every brick keeps a hair of its own tilt, like real masonry */
+.mo-bf.is-set .mo-bf__b { transition: transform .18s ease-out; }
+.mo-bf.is-set .mo-bf__f { transform: rotate(var(--tilt, 0deg)); transition: transform .25s cubic-bezier(.3, .9, .4, 1.4); }
+.mo-bf.is-set .mo-bf__b:hover .mo-bf__f { transform: rotate(calc(var(--tilt, 0deg) * -2.2)) translateY(-.04em); }
+/* the dust puff at the brick's base, timed to the impact */
+.mo-bf__dust { position: absolute; left: 8%; right: 8%; bottom: -.12em; height: .22em; pointer-events: none; opacity: 0; z-index: 2; }
+.mo-bf.is-on:not(.is-set) .mo-bf__dust { animation: mo-bf-puff 1.15s linear both; animation-delay: var(--d, 0s); }
+.mo-bf__dust i { position: absolute; bottom: 0; width: .16em; height: .16em; border-radius: 50%; background: radial-gradient(circle, rgba(167, 150, 128, .9), rgba(167, 150, 128, 0) 70%); }
+@keyframes mo-bf-puff {
+  0%, 51% { opacity: 0; transform: scaleX(.4) scaleY(.6); }
+  54%     { opacity: .95; transform: scaleX(.7) scaleY(1); }
+  75%     { opacity: 0; transform: scaleX(2.6) scaleY(1.9) translateY(-.1em); }
+  100%    { opacity: 0; }
+}
+/* the sub line rises once the wall stands, and yields when the wall falls */
+.mo-bf.is-live:not(.is-on) .mo-bf__sub { opacity: 0; }
+.mo-bf.is-on .mo-bf__sub { animation: mo-bf-rise .9s cubic-bezier(.2, .7, .3, 1) both; animation-delay: var(--subd, 1.6s); }
+@keyframes mo-bf-rise {
+  from { opacity: 0; transform: translateY(.7em); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-bf.is-on .mo-bf__b, .mo-bf.is-on .mo-bf__dust, .mo-bf.is-on .mo-bf__sub { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .mo-bf__dust { display: none; }
+}
