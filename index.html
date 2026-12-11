@@ -242,10 +242,10 @@
           <p data-reveal='rise' style='--rd:.35s'>Quatre domaines d'intervention, de la salle de classe à l'immeuble de huit étages. Chaque chantier fait l'objet d'un devis établi après visite du site.</p>
         </div>
         <ul class="rows" data-reveal-group>
-          <li><span class="rows__name">Bâtiments scolaires</span><p>Salles de classe, blocs de latrines et puits améliorés, dans le cadre des projets PAPSE et PDCAGV (Mambéré Kadéï, Basse Kotto).</p></li>
+          <li><span class="rows__name">Bâtiments scolaires</span><p>Salles de classe, blocs sanitaires et points d'eau améliorés, dans le cadre des projets PAPSE et PDCAGV (Mambéré Kadéï, Basse Kotto).</p></li>
           <li><span class="rows__name">Infrastructures publiques</span><p>Réhabilitation et construction de bâtiments administratifs, postes de police, mairies, centres de santé.</p></li>
           <li><span class="rows__name">Bâtiments résidentiels</span><p>Immeubles de R+1 à R+8 pour des clients privés et institutionnels.</p></li>
-          <li><span class="rows__name">Travaux d'assainissement</span><p>Fossés maçonnés, latrines VIP, ouvrages de drainage et assainissement urbain.</p></li>
+          <li><span class="rows__name">Travaux d'assainissement</span><p>Fossés maçonnés, ouvrages de drainage, blocs sanitaires et assainissement urbain.</p></li>
         </ul>
       </div>
       <div class="works__photo span-6 start-7" data-moment="liquid-hover" data-moment-opts='{"strength": 0.85}' data-reveal="curtain"><img src="assets/img/real/fondations.webp" crossorigin="anonymous" width="1010" height="1440" alt="Ouvriers au milieu des fondations ferraillées et coffrées d'un bâtiment" loading="lazy" decoding="async"></div>
@@ -262,8 +262,8 @@
       <div class="stats" data-stats>
         <div class="stat"><span class="stat__n"><span data-count="13">13</span></span><b>Années d'expérience</b><small>Depuis 2012</small></div>
         <div class="stat"><span class="stat__n">R+<span data-count="8">8</span></span><b>Plus haut bâtiment</b><small>SCI DREAMS</small></div>
-        <div class="stat"><span class="stat__n"><span data-count="12">12</span></span><b>Blocs de latrines VIP</b><small>UNICEF</small></div>
-        <div class="stat"><span class="stat__n"><span data-count="13">13</span></span><b>Latrines construites</b><small>Union européenne</small></div>
+        <div class="stat"><span class="stat__n"><span data-count="6">6</span></span><b>Partenaires institutionnels</b><small>PNUD, UNICEF, Banque mondiale, UE, OMS, ANE</small></div>
+        <div class="stat"><span class="stat__n"><span data-count="4">4</span></span><b>Domaines d'intervention</b><small>Scolaire, public, résidentiel, assainissement</small></div>
       </div>
       <div class="bars" data-stats>
         <div class="bar"><div class="bar__top"><b>Taux d'achèvement</b><span class="bar__v"><span data-count="100">100</span>%</span></div><div class="bar__rail"><i style="--v:100%"></i></div><small>Projets réalisés</small></div>
@@ -322,7 +322,7 @@
       </div>
       <div class="partners" data-reveal-group>
         <article class="partner"><h3>PNUD</h3><small>Programme des Nations Unies pour le développement</small><ul><li>Projets UMIRR et DSPJ</li><li>Académie nationale de police</li><li>Mairie et postes de police de Yaloké</li><li>Maisons de la Paix (Bozoum, Bossangoa)</li><li>Maison des Femmes de Mbaïki</li></ul></article>
-        <article class="partner"><h3>UNICEF</h3><small>Fonds des Nations Unies pour l'enfance</small><ul><li>12 blocs de latrines VIP à 6 cabines</li><li>Chambre de sûreté à Kaga Bandoro</li><li>Réhabilitation d'écoles à Kémo</li><li>Bâtiments scolaires à Baoro et Tédoua</li><li>Clôture ANEA</li></ul></article>
+        <article class="partner"><h3>UNICEF</h3><small>Fonds des Nations Unies pour l'enfance</small><ul><li>Programme sanitaire scolaire : 12 blocs de 6 cabines</li><li>Chambre de sûreté à Kaga Bandoro</li><li>Réhabilitation d'écoles à Kémo</li><li>Bâtiments scolaires à Baoro et Tédoua</li><li>Clôture ANEA</li></ul></article>
         <article class="partner"><h3>Banque mondiale</h3><small>Projets PUSEB et PFTT</small><ul><li>PUSEB : bâtiments scolaires à Kémo (2 lots)</li><li>PFTT : fossés maçonnés à Bangui</li></ul></article>
         <article class="partner"><h3>Autres partenaires</h3><small>Union européenne, OMS, ANE</small><ul><li>Union européenne / ANEA : bâtiment R+1, infrastructures à Paoua et Bossangoa</li><li>OMS : centre de drépanocytose, districts sanitaires</li><li>ANE : bâtiment RDC+2</li></ul></article>
       </div>
@@ -1021,6 +1021,18 @@
     .hero--film .hero__over { padding: 18px; }
     .hero--film .hero__over > :first-child { padding: 22px 26px; }
   }
+</style>
+<style>
+  /* sections hold at least one screen but grow instead of overlapping the next one on a short screen */
+  main > section:not(.hero), footer.closing { height: auto; min-height: 100vh; min-height: 100svh; }
+  main > section:not(.hero) > .wrap { height: auto; }
+  footer.closing > .wrap { height: auto; min-height: calc(100svh - var(--padt) - var(--padb) - var(--bar, 0px)); grid-template-rows: minmax(auto, 1fr) auto; }
+  /* the figures block scales with the screen height */
+  .stat { padding: clamp(10px, 2.2vh, 26px) clamp(14px, 2vw, 26px); }
+  .stat__n { font-size: clamp(34px, min(6vw, 9vh), 88px); }
+  .stats, .bars { margin-top: clamp(14px, 3.2vh, 40px); }
+  #chiffres .section-head { margin-bottom: 0; }
+  .devis__logo { width: min(200px, 56%); }
 </style>
 </body>
 </html>
