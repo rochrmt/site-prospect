@@ -407,7 +407,7 @@
           <div class="field field--full"><label for="f-projet">Votre projet</label>
             <textarea id="f-projet" name="projet" rows="3" required aria-describedby="f-projet-err"></textarea>
             <p class="field__error" id="f-projet-err" hidden>Décrivez l'ouvrage à réaliser en quelques mots.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Demander un devis</button></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Envoyer sur WhatsApp</button></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
       </div>
@@ -1069,8 +1069,7 @@
       '',
       'Projet : ' + (f.projet || '')
     ];
-    window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('
-')), '_blank');
+    window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join(String.fromCharCode(10))), '_blank');
     const st = form.querySelector('[data-form-status]');
     if (st) st.textContent = form.dataset.sent || '';
   }, true);
