@@ -177,7 +177,7 @@
           <div>
             <h1 id="hero-h">Génie civil et travaux publics à Bangui</h1>
             <p class="rotor" aria-label="Nous batissons des routes, des ecoles, des ponts, des batiments et des reseaux">Nous bâtissons <span class="rotor__mask" aria-hidden="true"><span class="rotor__w" id="rotorW">des routes</span></span></p>
-            <p class="hero__lead">Entreprise générale de génie civil, GSM Construction SARL compte 13 ans d'excellence en République centrafricaine : écoles, bâtiments publics, immeubles jusqu'à R+8 et assainissement, de Bangui aux provinces.</p>
+            <p class="hero__lead">Entreprise générale de génie civil : 13 ans d'excellence en République centrafricaine, des écoles aux immeubles R+8, de Bangui aux provinces.</p>
             <div class="btn-row"><a class="btn btn--primary" href="#devis">Demander un devis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#metiers">Voir nos métiers</a></div>
           </div>
         </div>
@@ -1008,6 +1008,19 @@
 </style>
 <style>
   @media (max-width: 639px) { .rows--spec li { display: grid; grid-template-columns: 1fr; gap: 2px; } .rows--spec .rows__value { text-align: left; } }
+</style>
+<style>
+  /* the hero card follows the screen height, so its title is never cut at the top */
+  @media (min-width: 640px) {
+    .hero--film .hero__over h1 { font-size: clamp(28px, min(4.4vw, 6.2vh), 64px); line-height: 1.04; }
+    .hero--film .hero__over .rotor { margin-top: 10px; font-size: clamp(15px, 2.4vh, 23px); }
+    .hero--film .hero__over .hero__lead { margin-top: 10px; font-size: clamp(14px, 2.1vh, 18px); line-height: 1.45; }
+    .hero--film .hero__over .btn-row { margin-top: clamp(12px, 2.4vh, 28px); }
+  }
+  @media (min-width: 640px) and (max-height: 820px) {
+    .hero--film .hero__over { padding: 18px; }
+    .hero--film .hero__over > :first-child { padding: 22px 26px; }
+  }
 </style>
 </body>
 </html>
