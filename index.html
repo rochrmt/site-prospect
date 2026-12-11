@@ -386,7 +386,7 @@
         </address>
       </div>
       <div class="devis__panel span-6 start-7" data-reveal="stamp">
-        <form class="form" action="mailto:gilmongou@yahoo.fr" method="post" enctype="text/plain" data-endpoint="" data-sent="Votre demande de devis est envoyée." novalidate>
+        <form class="form" data-wa="23672501554" data-sent="WhatsApp s'ouvre avec votre demande, il ne reste qu'à envoyer." novalidate>
           <div class="field"><label for="f-name">Nom</label>
             <input id="f-name" name="nom" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Écrivez votre nom ou celui de votre société.</p></div>
@@ -1034,5 +1034,47 @@
   #chiffres .section-head { margin-bottom: 0; }
   .devis__logo { width: min(200px, 56%); }
 </style>
+
+<style>
+  /* floating whatsapp bubble */
+  .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 10px 26px rgba(18, 140, 70, .42); animation: waBob 3.2s ease-in-out infinite; transition: transform .25s ease; text-decoration: none; }
+  .wa-float:hover { transform: scale(1.09); animation-play-state: paused; }
+  .wa-float svg { width: 32px; height: 32px; }
+  .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: waRing 2.4s ease-out infinite; }
+  @keyframes waBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+  @keyframes waRing { 0% { transform: scale(1); opacity: .75; } 100% { transform: scale(1.55); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .wa-float, .wa-float::before { animation: none; } }
+  @media (max-width: 639px) { .wa-float { width: 54px; height: 54px; right: 16px; bottom: 16px; } .wa-float svg { width: 28px; height: 28px; } }
+</style>
+<a class="wa-float" href="https://wa.me/23672501554?text=Bonjour%20GSM%20Construction%2C%20je%20souhaite%20un%20devis%20pour%20un%20chantier." target="_blank" rel="noopener" aria-label="Écrire à GSM Construction sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<script>
+/* the quote form becomes a WhatsApp message to +236 72 50 15 54 */
+(() => {
+  const form = document.querySelector('form[data-wa]');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const f = Object.fromEntries(new FormData(form).entries());
+    const lines = [
+      'Bonjour GSM Construction,',
+      '',
+      'Je demande un devis.',
+      '',
+      'Nom : ' + (f.nom || ''),
+      'Téléphone : ' + (f.telephone || ''),
+      'Type de travaux : ' + (f.travaux || ''),
+      'Lieu du chantier : ' + (f.lieu || ''),
+      '',
+      'Projet : ' + (f.projet || '')
+    ];
+    window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('
+')), '_blank');
+    const st = form.querySelector('[data-form-status]');
+    if (st) st.textContent = form.dataset.sent || '';
+  }, true);
+})();
+</script>
 </body>
 </html>
