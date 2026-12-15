@@ -247,6 +247,12 @@
           <li><span class="rows__name">Bâtiments résidentiels</span><p>Immeubles de R+1 à R+8 pour des clients privés et institutionnels.</p></li>
           <li><span class="rows__name">Travaux d'assainissement</span><p>Fossés maçonnés, ouvrages de drainage, blocs sanitaires et assainissement urbain.</p></li>
         </ul>
+        <div class="trades" data-reveal="rise" style="--rd:.45s">
+          <span class="trades__label">Et tout le second œuvre</span>
+          <ul class="trades__list">
+            <li>Plomberie</li><li>Électricité</li><li>Menuiserie</li><li>Peinture</li><li>Ferronnerie</li><li>Carrelage</li>
+          </ul>
+        </div>
       </div>
       <div class="works__photo span-6 start-7" data-moment="liquid-hover" data-moment-opts='{"strength": 0.85}' data-reveal="curtain"><img src="assets/img/real/fondations.webp" crossorigin="anonymous" width="1010" height="1440" alt="Ouvriers au milieu des fondations ferraillées et coffrées d'un bâtiment" loading="lazy" decoding="async"></div>
     </div>
@@ -321,11 +327,13 @@
         <p data-reveal="rise" style="--rd:.35s">Des organisations internationales et nationales nous confient leurs chantiers et attendent les normes les plus exigeantes.</p>
       </div>
       <div class="partners" data-reveal-group>
-        <article class="partner"><h3>PNUD</h3><small>Programme des Nations Unies pour le développement</small><ul><li>Projets UMIRR et DSPJ</li><li>Académie nationale de police</li><li>Mairie et postes de police de Yaloké</li><li>Maisons de la Paix (Bozoum, Bossangoa)</li><li>Maison des Femmes de Mbaïki</li></ul></article>
-        <article class="partner"><h3>UNICEF</h3><small>Fonds des Nations Unies pour l'enfance</small><ul><li>Programme sanitaire scolaire : 12 blocs de 6 cabines</li><li>Chambre de sûreté à Kaga Bandoro</li><li>Réhabilitation d'écoles à Kémo</li><li>Bâtiments scolaires à Baoro et Tédoua</li><li>Clôture ANEA</li></ul></article>
-        <article class="partner"><h3>Banque mondiale</h3><small>Projets PUSEB et PFTT</small><ul><li>PUSEB : bâtiments scolaires à Kémo (2 lots)</li><li>PFTT : fossés maçonnés à Bangui</li></ul></article>
-        <article class="partner"><h3>Autres partenaires</h3><small>Union européenne, OMS, ANE</small><ul><li>Union européenne / ANEA : bâtiment R+1, infrastructures à Paoua et Bossangoa</li><li>OMS : centre de drépanocytose, districts sanitaires</li><li>ANE : bâtiment RDC+2</li></ul></article>
-      </div>
+        <article class="partner"><img class="partner__logo partner__logo--tall" src="assets/img/logos/pnud.webp" alt="Logo du PNUD" loading="lazy"><h3>PNUD</h3><small>Programme des Nations Unies pour le développement</small><ul><li>Projets UMIRR et DSPJ</li><li>Académie nationale de police</li><li>Mairie et postes de police de Yaloké</li><li>Maisons de la Paix (Bozoum, Bossangoa)</li><li>Maison des Femmes de Mbaïki</li></ul></article>
+        <article class="partner"><img class="partner__logo" src="assets/img/logos/unicef.webp" alt="Logo de l'UNICEF" loading="lazy"><h3>UNICEF</h3><small>Fonds des Nations Unies pour l'enfance</small><ul><li>Programme sanitaire scolaire : 12 blocs de 6 cabines</li><li>Chambre de sûreté à Kaga Bandoro</li><li>Réhabilitation d'écoles à Kémo</li><li>Bâtiments scolaires à Baoro et Tédoua</li><li>Clôture ANEA</li></ul></article>
+        <article class="partner"><img class="partner__logo" src="assets/img/logos/banque.webp" alt="Logo de la Banque mondiale" loading="lazy"><h3>Banque mondiale</h3><small>Projets PUSEB et PFTT</small><ul><li>PUSEB : bâtiments scolaires à Kémo (2 lots)</li><li>PFTT : fossés maçonnés à Bangui</li></ul></article>
+        <article class="partner"><img class="partner__logo" src="assets/img/logos/ue.webp" alt="Drapeau de l'Union européenne" loading="lazy"><h3>Union européenne</h3><small>En partenariat avec l'ANEA</small><ul><li>Bâtiment R+1 pour l'ANEA</li><li>Infrastructures à Paoua et Bossangoa</li></ul></article>
+        <article class="partner"><img class="partner__logo" src="assets/img/logos/oms.webp" alt="Logo de l'Organisation mondiale de la santé" loading="lazy"><h3>OMS</h3><small>Organisation mondiale de la santé</small><ul><li>Centre de drépanocytose</li><li>Districts sanitaires</li></ul></article>
+        <article class="partner"><h3 style="margin-top:6px">ANE</h3><small>Agence Nationale de l'Énergie</small><ul><li>Bâtiment administratif RDC+2</li></ul></article>
+      </div></div>
     </div>
   </section>
 
@@ -955,11 +963,18 @@
   .bar__rail { height: 12px; border-radius: 99px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; margin-bottom: 8px; }
   .bar__rail i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #2456d6, #e0a34e); transition: width 1.6s cubic-bezier(.2, .8, .2, 1); }
   .bars.is-in .bar__rail i { width: var(--v); }
-  .partners { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 22px); margin-top: var(--s-5); }
+  .partners { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 22px); margin-top: var(--s-5); }
   .partner { padding: clamp(14px, 1.6vw, 22px); border-radius: var(--r-lg); background: var(--p-surface, #f4f4f4); border-top: 4px solid #c96f1e; display: flex; flex-direction: column; gap: 8px; }
   .partner h3 { margin: 0; font-size: clamp(20px, 1.9vw, 26px); }
   .partner small { opacity: .68; font-size: 13px; line-height: 1.35; }
   .partner ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.4; }
+
+  .partner__logo { height: 42px; width: auto; max-width: 82%; object-fit: contain; object-position: left center; align-self: flex-start; margin-bottom: 2px; }
+  .partner__logo--tall { height: 56px; }
+  .trades { margin-top: clamp(16px, 2.2vh, 26px); }
+  .trades__label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--ink, #1b1b1b); }
+  .trades__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .trades__list li { padding: 7px 14px; border-radius: 999px; border: 1.5px solid #c96f1e; color: #8a4a12; font-size: 13.5px; font-weight: 650; background: rgba(201, 111, 30, .07); }
   .mv { display: grid; gap: 12px; margin-top: var(--s-5); }
   .mv__c { padding: 18px 20px; border-radius: var(--r-lg); background: var(--p-bg, #fff); border-left: 4px solid #2456d6; }
   .mv__c b { display: block; font-size: 18px; margin-bottom: 4px; }
@@ -969,7 +984,10 @@
   .pros li::before { content: counter(pro); position: absolute; left: 16px; top: 16px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; background: #e0a34e; color: #2a1608; }
   .pros b { display: block; margin-bottom: 4px; font-size: 17px; }
   .pros p { margin: 0; font-size: 14.5px; line-height: 1.45; opacity: .85; }
-  @media (max-width: 1023px) { .stats { grid-template-columns: 1fr 1fr; } .partners { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 1023px) { .stats { grid-template-columns: 1fr 1fr; } 
+  
+
+.partners { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 639px) { .bars, .pros, .partners { grid-template-columns: 1fr; } .stat__n { font-size: 44px; } }
 </style>
 <script>
